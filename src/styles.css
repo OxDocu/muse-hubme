@@ -1,0 +1,102 @@
+/* Muse Hub Sendiri — gaya polos, tanpa framework. */
+:root {
+  color-scheme: light dark;
+  --latar: #f4f5f7;
+  --panel: #ffffff;
+  --teks: #1c1e21;
+  --redup: #5f6368;
+  --garis: #d9dce1;
+  --aksen: #2563eb;
+  --aksen-teks: #ffffff;
+  --bahaya: #b3261e;
+  --baik: #146c2e;
+  --radius: 12px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --latar: #17181c;
+    --panel: #212329;
+    --teks: #eceef1;
+    --redup: #a3a8b3;
+    --garis: #343842;
+    --aksen: #5b8cff;
+    --aksen-teks: #0b1220;
+    --bahaya: #ff8a80;
+    --baik: #7bd88f;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 15px/1.5 system-ui, "Segoe UI", Roboto, sans-serif;
+  background: var(--latar);
+  color: var(--teks);
+}
+.kepala {
+  display: flex; flex-wrap: wrap; gap: 16px;
+  align-items: flex-start; justify-content: space-between;
+  padding: 20px 24px 8px;
+}
+.kepala h1 { margin: 0; font-size: 24px; }
+.sub { margin: 4px 0 0; color: var(--redup); max-width: 62ch; }
+.kepala-aksi { display: flex; gap: 8px; flex-wrap: wrap; }
+.tata {
+  display: grid; gap: 16px; padding: 16px 24px 24px;
+  grid-template-columns: minmax(300px, 5fr) minmax(320px, 6fr);
+  align-items: start;
+}
+@media (max-width: 820px) { .tata { grid-template-columns: 1fr; } }
+.panel {
+  background: var(--panel); border: 1px solid var(--garis);
+  border-radius: var(--radius); padding: 18px;
+}
+.panel h2 { margin: 0 0 12px; font-size: 17px; }
+.panel-kepala { display: flex; align-items: center; gap: 8px; }
+.lencana {
+  background: var(--latar); border: 1px solid var(--garis);
+  border-radius: 999px; padding: 0 9px; font-size: 13px; color: var(--redup);
+}
+label { display: block; margin: 0 0 14px; font-weight: 600; }
+label small { display: block; margin-top: 4px; font-weight: 400; color: var(--redup); }
+input[type="text"], input[type="url"], input[type="search"], textarea {
+  display: block; width: 100%; margin-top: 5px;
+  padding: 9px 11px; font: inherit; color: var(--teks);
+  background: var(--latar); border: 1px solid var(--garis); border-radius: 8px;
+}
+textarea { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; resize: vertical; }
+button, .tombol-berkas {
+  font: inherit; cursor: pointer; padding: 8px 14px;
+  border: 1px solid var(--garis); border-radius: 8px;
+  background: var(--panel); color: var(--teks);
+}
+button:hover, .tombol-berkas:hover { border-color: var(--aksen); }
+button.utama { background: var(--aksen); border-color: var(--aksen); color: var(--aksen-teks); font-weight: 700; }
+button.bahaya { color: var(--bahaya); }
+.baris-tombol { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.daftar-profil { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.profil {
+  border: 1px solid var(--garis); border-radius: var(--radius); padding: 12px 14px;
+}
+.profil.terpilih { outline: 2px solid var(--aksen); }
+.profil-nama { font-weight: 700; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.profil-meta { color: var(--redup); font-size: 13px; word-break: break-all; }
+.titik { width: 9px; height: 9px; border-radius: 50%; background: var(--garis); flex: none; }
+.titik.terbuka { background: var(--baik); }
+.status { font-size: 12px; color: var(--redup); font-weight: 400; }
+.profil-aksi { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.profil-aksi button { padding: 6px 11px; font-size: 14px; }
+.kosong, .catatan { color: var(--redup); font-size: 14px; }
+.banner, .pesan {
+  margin: 8px 24px 0; padding: 10px 14px; border-radius: 8px;
+  border: 1px solid var(--garis); background: var(--panel);
+}
+.pesan.gagal { border-color: var(--bahaya); color: var(--bahaya); }
+.pesan.sukses { border-color: var(--baik); }
+hr { border: none; border-top: 1px solid var(--garis); margin: 20px 0; }
+dialog {
+  border: 1px solid var(--garis); border-radius: var(--radius);
+  background: var(--panel); color: var(--teks); max-width: 460px; width: calc(100% - 32px);
+}
+dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.centang { font-weight: 400; display: flex; gap: 9px; align-items: flex-start; }
+.centang input { margin-top: 4px; }

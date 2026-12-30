@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "description": "Izin hanya untuk jendela utama lokal. Jendela profil (situs Muse) sengaja TIDAK diberi capability apa pun, jadi halaman web tidak bisa memanggil perintah Rust aplikasi ini.",
+  "identifier": "default",
+  "permissions": [
+    "core:default"
+  ],
+  "windows": [
+    "main"
+  ]
+}

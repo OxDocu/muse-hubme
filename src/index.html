@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muse Hub Sendiri — Pengelola Multi Akun</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="kepala">
+    <div>
+      <h1>Muse Hub Sendiri</h1>
+      <p class="sub">Satu profil = satu akun. Cookie login tiap profil terpisah, jadi bisa buka banyak akun Muse sekaligus tanpa logout-login.</p>
+    </div>
+    <div class="kepala-aksi">
+      <button id="tombol-backup" type="button">Backup profil (JSON)</button>
+      <label class="tombol-berkas" for="berkas-impor">Impor backup…</label>
+      <input id="berkas-impor" type="file" accept=".json,application/json" hidden />
+    </div>
+  </header>
+
+  <p id="banner-pratinjau" class="banner" hidden>
+    Mode pratinjau browser: daftar profil disimpan di browser ini saja dan tombol Buka tidak
+    membuka jendela akun. Jalankan aplikasi desktopnya (<code>npm run tauri dev</code>) untuk memakai beneran.
+  </p>
+  <p id="pesan" class="pesan" role="status" aria-live="polite" hidden></p>
+
+  <main class="tata">
+    <section class="panel daftar" aria-label="Daftar profil">
+      <div class="panel-kepala">
+        <h2>Profil akun</h2>
+        <span id="jumlah-profil" class="lencana">0</span>
+      </div>
+      <input id="cari" type="search" placeholder="Cari nama profil…" autocomplete="off" />
+      <ul id="daftar-profil" class="daftar-profil"></ul>
+      <p id="daftar-kosong" class="kosong" hidden>
+        Belum ada profil. Isi formulir di kanan, klik <strong>Tambah profil</strong>,
+        lalu klik <strong>Buka</strong> dan login seperti biasa di jendela yang muncul.
+      </p>
+      <p class="catatan">
+        Menutup jendela utama hanya menyembunyikannya ke tray (ikon dekat jam).
+        Keluar beneran: klik kanan ikon tray → <strong>Keluar</strong>.
+      </p>
+    </section>
+
+    <section class="panel formulir" aria-label="Tambah atau ubah profil">
+      <h2 id="judul-formulir">Tambah profil baru</h2>
+      <form id="formulir-profil">
+        <label>
+          Nama profil
+          <input id="isian-nama" type="text" maxlength="60" placeholder="Contoh: Akun utama, Akun kerja" required />
+        </label>
+        <label>
+          Alamat Muse
+          <input id="isian-url" type="url" placeholder="https://muse.ai" value="https://muse.ai" />
+          <small>Biarkan bawaan kecuali kamu tahu alamat lain yang benar. Periksa lagi sebelum login — jangan masukkan kata sandi di situs mirip-miripan.</small>
+        </label>
+        <label>
+          Proxy (boleh kosong)
+          <input id="isian-proxy" type="text" placeholder="http://127.0.0.1:8080 atau socks5://127.0.0.1:1080" autocomplete="off" />
+          <small>Proxy khusus profil ini. Perubahan proxy/alamat berlaku setelah jendela profil ditutup lalu dibuka lagi.</small>
+        </label>
+        <div class="baris-tombol">
+          <button id="tombol-simpan" type="submit" class="utama">Tambah profil</button>
+          <button id="tombol-batal-edit" type="button" hidden>Batal edit</button>
+        </div>
+      </form>
+
+      <hr />
+
+      <h2>Backup &amp; impor</h2>
+      <p class="catatan">
+        Backup berisi nama, alamat, dan proxy profil saja — <strong>cookie/login tidak ikut</strong>,
+        jadi profil hasil impor perlu login lagi. Jangan bagikan file backup kalau proxy-nya
+        mengandung kata sandi.
+      </p>
+      <label>
+        Isi backup (JSON)
+        <textarea id="kotak-backup" rows="7" spellcheck="false"
+          placeholder="Klik “Backup profil (JSON)” untuk mengisi kotak ini, atau tempel JSON backup di sini lalu klik Impor dari teks."></textarea>
+      </label>
+      <div class="baris-tombol">
+        <button id="tombol-salin" type="button">Salin JSON</button>
+        <button id="tombol-impor-teks" type="button">Impor dari teks (gabung)</button>
+        <button id="tombol-impor-ganti" type="button" class="bahaya">Impor &amp; ganti semua</button>
+      </div>
+      <p id="info-data" class="catatan"></p>
+    </section>
+  </main>
+
+  <dialog id="dialog-hapus">
+    <form method="dialog">
+      <h2>Hapus profil?</h2>
+      <p id="teks-hapus"></p>
+      <label class="centang">
+        <input id="centang-hapus-data" type="checkbox" />
+        Sekalian hapus data login profil ini (cookie &amp; sesi). Kalau tidak dicentang,
+        data login tetap di disk dan profil baru dengan ID sama tidak akan memakainya lagi.
+      </label>
+      <div class="baris-tombol">
+        <button value="batal" type="submit">Batal</button>
+        <button id="tombol-hapus-ya" value="ya" type="submit" class="bahaya">Ya, hapus</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="main.js"></script>
+</body>
+</html>

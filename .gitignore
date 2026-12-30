@@ -1,0 +1,19 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Data lokal aplikasi (profil, cookie login, backup) — jangan pernah di-commit
+profiles.json
+profiles-data/
+backups/
+*.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

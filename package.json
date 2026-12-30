@@ -1,0 +1,16 @@
+{
+  "description": "Pengelola multi akun Muse versi sendiri (Tauri 2, frontend HTML/CSS/JS polos).",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "name": "muse-hub-sendiri",
+  "private": true,
+  "scripts": {
+    "build": "tauri build",
+    "check:js": "node --check src/main.js",
+    "dev": "tauri dev",
+    "tauri": "tauri"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
